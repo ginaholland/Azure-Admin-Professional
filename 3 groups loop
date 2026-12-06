@@ -1,0 +1,48 @@
+regina [ ~ ]$ for env in dev staging prod; do 
+> az group create \
+> --name rg-billing-${env} \
+> --location eastus \
+> done
+> for env in dev staging prod; so
+bash: syntax error near unexpected token `so'
+regina [ ~ ]$ for env in dev staging prod; do 
+> az group create \
+> --name rg-billing-${env} \
+> --location eastus
+> done
+{
+  "id": "/subscriptions/3a7164e4-dfd7-4560-8356-a74b61374a97/resourceGroups/rg-billing-dev",
+  "location": "eastus",
+  "managedBy": null,
+  "name": "rg-billing-dev",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+{
+  "id": "/subscriptions/3a7164e4-dfd7-4560-8356-a74b61374a97/resourceGroups/rg-billing-staging",
+  "location": "eastus",
+  "managedBy": null,
+  "name": "rg-billing-staging",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+{
+  "id": "/subscriptions/3a7164e4-dfd7-4560-8356-a74b61374a97/resourceGroups/rg-billing-prod",
+  "location": "eastus",
+  "managedBy": null,
+  "name": "rg-billing-prod",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}
+regina [ ~ ]$ az group delete \
+> --name rg-billing-${env} 
+Are you sure you want to perform this operation? (y/n): y
